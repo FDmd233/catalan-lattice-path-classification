@@ -40,6 +40,9 @@ jobs:
           sha256sum -c SHA256SUMS
           python3 audit/check_local_links.py
 
+      - name: Preserve the committed PDF for comparison
+        run: cp paper/paper_en.pdf "$RUNNER_TEMP/catalan-published.pdf"
+
       - name: Compile paper
         uses: xu-cheng/latex-action@v4
         with:
@@ -60,6 +63,27 @@ jobs:
             exit 1
           fi
 
+      - name: Install PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Compare the committed PDF with the rebuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          comparison=$(mktemp -d)
+          trap 'rm -rf "$comparison"' EXIT
+          published="$RUNNER_TEMP/catalan-published.pdf"
+          rebuilt=paper/paper_en.pdf
+          pdftotext -layout "$published" "$comparison/published.txt"
+          pdftotext -layout "$rebuilt" "$comparison/rebuilt.txt"
+          diff -u "$comparison/published.txt" "$comparison/rebuilt.txt"
+          mkdir -p "$comparison/published" "$comparison/rebuilt"
+          pdftoppm -r 96 -gray -aa no -aaVector no "$published" "$comparison/published/page"
+          pdftoppm -r 96 -gray -aa no -aaVector no "$rebuilt" "$comparison/rebuilt/page"
+          diff -qr "$comparison/published" "$comparison/rebuilt"
+
       - name: Run exact low-dimensional audit
         shell: bash
         run: |
@@ -68,6 +92,7 @@ jobs:
           diff -u audit/expected_output.txt /tmp/catalan-audit.txt
 
       - name: Upload compiled paper artifact
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: compiled-paper
