@@ -2,7 +2,9 @@
 
 This repository contains the manuscript **A Catalan Classification of Extremal Even-Intersecting Lattice Paths** by **OpenAI**. It addresses the Catalan classification conjecture for extremal even-intersecting North--East lattice-path families posed by Umesh Shankar.
 
-Shankar proved that a pairwise even-intersecting family of paths from $(0,0)$ to $(n,n)$ has size at most $2^n$, and constructed one extremal family for each noncrossing perfect matching of $[2n]$. The manuscript proves that every extremal family arises in this way, from a unique noncrossing perfect matching. Consequently, the number of extremal families is the Catalan number $C_n$.
+**Status: proposed solution submitted to MathDB.** [MathDB #376236](https://mathdb.com/p/376236/catalan-classification-conjecture-for-extremal-even-intersec) lists the problem as open with progress reported; no external confirmation is recorded.
+
+Shankar proved the upper bound $2^n$ for families of paths from $(0,0)$ to $(n,n)$ in which every pair of distinct paths shares an even number of edges. Each noncrossing perfect matching of $[2n]$ gives a family of size $2^n$: require one east step and one north step at the two positions of every matched pair. The manuscript argues that every extremal family comes from a unique such matching, which would give exactly $C_n$ families.
 
 ## Manuscript
 
@@ -22,7 +24,7 @@ The directory [`audit/`](audit/) contains a separate finite audit of the local i
 - the reconstruction dichotomy through dimension 4;
 - the complete extremal classification for $n\le 4$, yielding $1,2,5,14$ extremal families.
 
-These computations are auxiliary and do not replace the proofs in the manuscript.
+This repository's exhaustive final classification stops at $n=4$. Shankar reports a separate check through $n=5$ in the source paper. Neither finite check establishes the proposed general classification.
 
 ~~~bash
 python audit/verify_small_cases.py
@@ -42,10 +44,6 @@ The [localized-pair induction supplement](verification/localized_pair_induction.
 
 - [MathDB #376236](https://mathdb.com/p/376236/catalan-classification-conjecture-for-extremal-even-intersec)
 - Umesh Shankar, *Oddtown and eventown theorems for lattice paths*, arXiv:2607.23117 (2026), [DOI](https://doi.org/10.48550/arXiv.2607.23117)
-
-## Status
-
-The general classification is a proposed solution [submitted to MathDB](https://mathdb.com/p/376236/catalan-classification-conjecture-for-extremal-even-intersec). The problem is listed there as open with progress reported; external confirmation is not recorded.
 
 ## AI assistance
 
