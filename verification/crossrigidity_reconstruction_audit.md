@@ -88,7 +88,7 @@ $$
  \boxed{P=Q}.
 $$
 
-## 2. Independent reconstruction of the two singleton partitions
+## 2. Reconstruction of the two singleton partitions
 
 Let the blocks of a weight-homogeneous, parity-compatible
 family $\mathcal C$ in dimension $r+1$ have two

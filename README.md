@@ -28,15 +28,15 @@ These computations are auxiliary and do not replace the proofs in the manuscript
 python audit/verify_small_cases.py
 ~~~
 
-The expected output is recorded in [`audit/expected_output.txt`](audit/expected_output.txt). GitHub Actions recompiles the manuscript, runs the finite audit, and records SHA-256 hashes in [`SHA256SUMS`](SHA256SUMS).
+The expected output is recorded in [`audit/expected_output.txt`](audit/expected_output.txt). GitHub Actions recompiles the manuscript, runs the finite audit, checks local links in the README and proof supplements, and verifies recorded SHA-256 hashes in [`SHA256SUMS`](SHA256SUMS).
 
-## All-dimensional proof audit
+## All-dimensional proof supplements
 
-The [localized-pair induction audit](verification/localized_pair_induction.md) expands every final-bit transition of the central finite-state classification, including the odd-dimensional alternating exception and all endpoint cases. Unlike the finite audit, this is an **all-dimensional symbolic induction**. It covers one key lemma only; the full Catalan theorem still depends on the manuscript's separate cross-rigidity, reconstruction, and extremal-relation proofs.
+The [localized-pair induction supplement](verification/localized_pair_induction.md) expands every final-bit transition of the central finite-state classification, including the odd-dimensional alternating exception and all endpoint cases. Unlike the finite audit, this is an **all-dimensional symbolic induction**. It covers one key lemma only; the full Catalan theorem still depends on the manuscript's separate cross-rigidity, reconstruction, and extremal-relation proofs.
 
-- [All-dimensional cross-rigidity and reconstruction proofs](verification/crossrigidity_reconstruction_audit.md) independently check both the inclusion of Dyck-prefix matching edges and the all-or-nothing reconstruction of canonical split blocks. The arguments use no finite search and make their remaining dependencies explicit.
+- [All-dimensional cross-rigidity and reconstruction proofs](verification/crossrigidity_reconstruction_audit.md) establish both the inclusion of Dyck-prefix matching edges and the all-or-nothing reconstruction of canonical split blocks. The arguments use no finite search and make their remaining dependencies explicit.
 
-- [Complete final-reduction audit](verification/final_classification_proof_audit.md) independently traces Shankar's quadratic equality, cube rigidity, extremal bipartite relations, and the unique noncrossing matching for arbitrary $n$. Together with the two preceding supplements, this covers the **whole mathematical dependency chain**, without claiming machine formalization or MathDB acceptance.
+- [Final reduction for arbitrary dimension](verification/final_classification_proof_audit.md) traces Shankar's quadratic equality, cube rigidity, extremal bipartite relations, and the unique noncrossing matching for arbitrary $n$. The three supplements trace the full proof from the local lemmas to the classification. They are part of this repository, not external referee reports or machine-checked proofs.
 
 ## Source problem
 
@@ -45,7 +45,7 @@ The [localized-pair induction audit](verification/localized_pair_induction.md) e
 
 ## Status
 
-This manuscript is presented as a proposed solution for independent verification and submission to MathDB. No claim of peer-reviewed acceptance is made here.
+The general classification is a proposed solution [submitted to MathDB](https://mathdb.com/p/376236/catalan-classification-conjecture-for-extremal-even-intersec). The problem is listed there as open with progress reported; external confirmation is not recorded.
 
 ## AI assistance
 

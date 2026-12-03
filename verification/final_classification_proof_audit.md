@@ -1,4 +1,4 @@
-# Independent audit of the final Catalan classification reduction
+# Supplement to the final Catalan classification reduction
 
 This supplement verifies the **remaining unbounded steps** after
 the localized-pair, cross-rigidity and reconstruction lemmas.
@@ -10,8 +10,7 @@ It should be read together with:
 - Shankar's original [Lemma 2.2 and Lemma 2.3](https://arxiv.org/html/2607.23117).
 
 No finite enumeration is used in this note. The combined dependency
-chain covers all integers $n\ge1$; it is not an independently
-machine-formalized proof or a statement of MathDB acceptance.
+chain covers all integers $n\ge1$; these are repository proof notes, not a machine-checked proof or an external referee report.
 
 ## A. Induction through the equality case of Shankar's inequality
 
@@ -213,8 +212,8 @@ derived for every $n\ge1$.
 
 ## Scope of this audit
 
-Sections A--D supply an independent reading
-of every **global logical interface** from
+Sections A--D expand the arguments at
+every **global logical interface** from
 Shankar's inequality to the Catalan theorem.
 The only local finite-state input is the
 all-dimensional lemma separately expanded
@@ -224,12 +223,4 @@ cover the manuscript's entire main proof
 architecture without invoking a finite
 exhaustion of all paths in arbitrary dimension.
 
-This supports a substantially stronger
-mathematical audit outcome than small-case
-verification alone, but it is **not**
-journal acceptance or machine formalization.
-The public MathDB question may still
-have status "open" until an independent
-review or solution posting is recognized.
-No manuscript main theorem or author
-attribution is changed by this document.
+These symbolic steps apply in arbitrary dimension, unlike the finite tests in the repository. Their inclusion does not constitute external peer review or MathDB acceptance.

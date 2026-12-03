@@ -1,4 +1,4 @@
-# Independent transition audit for the localized-pair lemma
+# Transition proof for the localized-pair lemma
 
 This proof supplement expands the finite-state induction used in Lemma
 \`localized pairs\` of \`paper/paper_en.tex\`. It is an **all-dimensions
@@ -135,11 +135,11 @@ with the canonical pair, so is not a new exception.
 This proves the localized-pair statement **for all**
 $d\ge1$.
 
-## Independent review boundary
+## Scope of the supplement
 
 The above formal transition check fills in the
 abbreviated induction in the source and is not based
 on finite-word testing. Cross-rigidity, reconstruction,
 and the reduction to extremal lattice-path relations
 are separate theorems and require their own review.
-No author attribution or manuscript theorem is changed.
+This is a repository proof supplement, not an external verification report.
